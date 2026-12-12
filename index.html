@@ -292,7 +292,7 @@
           border-color 180ms ease;
       }
 
-      .project-card:nth-child(1),
+      .project-card:nth-child(3),
       .project-card:nth-child(2) {
         grid-column: span 3;
       }
@@ -373,6 +373,10 @@
         transform-origin: 50% 100%;
         animation: characterWave 3.6s ease-in-out infinite;
       }
+
+      .dinos .card-art { object-position: 50% 76%; }
+      .dinos .card-character { bottom: 12%; max-height: 134px; right: 13%; }
+      .dinos .explorer { max-height: 212px; right: 30%; }
 
       .card-body {
         position: relative;
@@ -516,6 +520,9 @@
       }
 
       @media (max-width: 900px) {
+        .dinos .card-character { bottom: auto; top: 58px; right: 9%; max-height: 78px; }
+        .dinos .explorer { top: 12px; right: 34%; max-height: 124px; }
+
         .hero {
           grid-template-columns: 1fr;
           min-height: 0;
@@ -531,7 +538,7 @@
         }
 
         .project-card,
-        .project-card:nth-child(1),
+        .project-card:nth-child(3),
         .project-card:nth-child(2),
         .project-card.wide {
           grid-column: span 3;
@@ -554,7 +561,7 @@
         }
 
         .project-card,
-        .project-card:nth-child(1),
+        .project-card:nth-child(3),
         .project-card:nth-child(2),
         .project-card.wide {
           min-height: 350px;
@@ -609,10 +616,29 @@
       <section aria-labelledby="projects-title">
         <div class="section-top">
           <h2 id="projects-title">Choose an adventure</h2>
-          <div class="count-pill">6 places open</div>
+          <div class="count-pill">7 places open</div>
         </div>
 
         <div class="project-grid">
+          <a
+            class="project-card wide dinos"
+            style="--tilt: -0.5deg; --glow: rgb(125 241 195 / 65%); --tag: #a7ef85"
+            href="./natan-dinos/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Natan e a Ilha dos Dinos"
+          >
+            <img class="card-art" src="./natan-dinos/assets/ilha.webp" alt="" />
+            <img class="card-character explorer" src="./natan-dinos/assets/natan.webp" alt="" />
+            <img class="card-character" src="./natan-dinos/assets/rex.webp" alt="" />
+            <div class="card-body">
+              <span class="tag">Colors and counting</span>
+              <h3>Natan e a Ilha dos Dinos</h3>
+              <p>Explore colors, fruit, shapes, and numbers in Portuguese or English.</p>
+              <span class="open-link">Abrir</span>
+            </div>
+          </a>
+
           <a
             class="project-card"
             style="--tilt: -1.6deg; --glow: rgb(255 215 106 / 62%); --tag: #ffd76a"

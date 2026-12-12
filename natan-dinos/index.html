@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b7771" />
+    <title>Natan e a Ilha dos Dinos</title>
+    <link rel="icon" href="assets/rex.webp" />
+    <link rel="preload" as="image" href="assets/ilha.webp" />
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="voice.js"></script>
+    <script defer src="sound.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main id="game" data-scene="title">
+      <canvas
+        role="img"
+        aria-label="Natan e a Ilha dos Dinos. Toque no ovo ou nas frutas. Use as setas para andar e espaço para pular."
+      ></canvas>
+      <div id="status" role="status"></div>
+      <div id="navigation">
+        <button class="round" id="language" aria-label="Switch to English">PT</button>
+        <button class="round gold" id="atlas" aria-label="Explorar a ilha" disabled>
+          <svg viewBox="0 0 32 32" style="stroke-width: 2.8">
+            <path d="M3 7l9-4 8 4 9-4v22l-9 4-8-4-9 4zM12 3v22m8 4V7" />
+          </svg>
+        </button>
+      </div>
+      <div id="tools">
+        <button class="round" id="sound" aria-label="Som" aria-pressed="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M3 12h5l8-7v22l-8-7H3z" fill="currentColor" stroke-width="2" />
+            <path class="on" d="M21 11q4 5 0 10 M25 6q9 10 0 20" />
+            <path class="off" d="m21 12 8 8m0-8-8 8" />
+          </svg>
+        </button>
+        <button class="round" id="full" aria-label="Tela cheia" aria-pressed="false" hidden>
+          <svg viewBox="0 0 32 32">
+            <path class="off" d="M5 12V5h7m8 0h7v7m0 8v7h-7m-8 0H5v-7" />
+            <path class="on" d="M5 12h7V5m8 0v7h7m0 8h-7v7m-8 0v-7H5" />
+          </svg>
+        </button>
+        <button class="round" id="pause" aria-label="Pausar" hidden>
+          <svg viewBox="0 0 32 32"><path stroke-width="7" d="M10 7v18M22 7v18" /></svg>
+        </button>
+      </div>
+      <div id="controls" hidden>
+        <button id="left" class="round" aria-label="Esquerda">
+          <svg viewBox="0 0 32 32"><path d="M26 12H15V6L4 16l11 10v-6h11z" /></svg>
+        </button>
+        <button id="right" class="round" aria-label="Direita">
+          <svg viewBox="0 0 32 32"><path d="M6 12h11V6l11 10-11 10v-6H6z" /></svg>
+        </button>
+        <button id="jump" class="round gold" aria-label="Pular">
+          <svg viewBox="0 0 32 32"><path d="M12 26h8V15h6L16 4 6 15h6z" /></svg>
+        </button>
+      </div>
+      <div id="action">
+        <button class="pill gold" id="play" disabled>
+          <svg viewBox="0 0 32 32"><path d="M7 4v24l20-12z" /></svg>
+          <span>JOGAR</span>
+        </button>
+      </div>
+      <section id="paused" hidden>
+        <h1>Pausa</h1>
+        <button class="pill gold" id="resume">Continuar</button>
+        <button class="pill" id="home">Início</button>
+      </section>
+      <section id="places" hidden>
+        <button id="closeMap" class="round" aria-label="Voltar">
+          <svg viewBox="0 0 32 32"><path d="M7 7l18 18M25 7L7 25" /></svg>
+        </button>
+        <h1>Vamos explorar?</h1>
+        <div id="islands">
+          <button data-area="0"><span>Cores</span></button>
+          <button data-area="1"><span>Frutas</span></button>
+          <button data-area="2"><span>Formas</span></button>
+          <button data-area="3"><span>Estrelas</span></button>
+        </div>
+      </section>
+      <noscript>Ative o JavaScript para jogar.</noscript>
+    </main>
+  </body>
+</html>
